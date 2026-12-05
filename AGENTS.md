@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## PayPact (migrated from Express/Prisma monorepo)
+- Money is integer paise (bigint columns, BigInt in TS); never floats. Why: avoids rounding in INR.
+- Milestone rules live in src/lib/shared (transitions, money, schemas) with tests in src/test. Why: single source for allowed state changes.
+- All writes go through server functions in src/lib/paypact/api.functions.ts → service.server.ts using the admin client after party checks; tables only expose SELECT policies to parties. Why: money transitions must not be client-writable.
+- Writes use conditional updates (`.eq("status", from)`) instead of transactions. Why: Supabase JS has no multi-statement transactions.
+- src/lib/api.ts keeps the original `api(path)` call sites by mapping paths to server functions. Why: minimal changes to ported screens.
+- Razorpay via REST (payments.server.ts); fake mode when RAZORPAY_KEY_ID/SECRET are missing. Webhook: /api/public/webhooks/razorpay (HMAC verified). Auto-approve: managed schedule → /api/public/jobs/auto-approve, plus lazy check on project read.
+- Bank account numbers: AES-GCM with key = SHA-256(BANK_ENCRYPTION_KEY). Deliverables: private `deliverables` bucket, signed URLs only.
+- Imported users go in public.legacy_users; claimLegacyAccount links them on verified sign-in and re-points project/bank ids.
+- PayPact UI primitives are in src/components/pp (shadcn stays in src/components/ui).
