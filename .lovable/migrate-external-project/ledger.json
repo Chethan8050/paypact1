@@ -1,0 +1,15 @@
+[
+ {"capability":"code: landing site (apps/site) + product app (apps/web)","source":"React/Vite + react-router","outcome":"migrate to TanStack Start routes","status":"in_progress","next_action":"port pages"},
+ {"capability":"api: Express project/milestone/termination/dispute logic","source":"apps/api","outcome":"migrate to server functions","status":"in_progress","next_action":"port services"},
+ {"capability":"schema","source":"Prisma/Postgres (Neon)","outcome":"migrate to Lovable Cloud","status":"in_progress","next_action":"apply migration"},
+ {"capability":"records","source":"Neon Postgres","outcome":"migrate","status":"pending","next_action":"user to export per-table CSV/JSON"},
+ {"capability":"auth identities","source":"custom JWT email/password + Google","outcome":"migrate to Cloud auth (email+Google); first login sets new password","status":"pending","next_action":"user export of User table (id,email,name,role)"},
+ {"capability":"authorization","source":"party checks in services","outcome":"server checks + RLS","status":"in_progress","next_action":""},
+ {"capability":"uploaded deliverables","source":"local disk /uploads","outcome":"Cloud storage private bucket","status":"in_progress","next_action":"old file bytes pending export"},
+ {"capability":"payments: Razorpay links/refunds/payouts","source":"razorpay SDK","outcome":"preserve via REST; fake mode when keys missing","status":"in_progress","next_action":"keys requested at verification"},
+ {"capability":"webhook: razorpay","source":"POST /api/webhooks/razorpay","outcome":"POST /api/public/webhooks/razorpay","status":"in_progress","next_action":"update URL in Razorpay dashboard (cutover)"},
+ {"capability":"schedule: auto-approve","source":"node-cron","outcome":"managed HTTP schedule + lazy check on read","status":"in_progress","next_action":""},
+ {"capability":"waitlist","source":"POST /api/waitlist","outcome":"server function","status":"in_progress","next_action":""},
+ {"capability":"email (SMTP_URL)","source":"mail.ts stub","outcome":"inspect","status":"pending","next_action":""},
+ {"capability":"bank encryption","source":"BANK_ENCRYPTION_KEY AES","outcome":"AES-GCM via Web Crypto, generated secret","status":"in_progress","next_action":""}
+]
