@@ -18,7 +18,7 @@ export function ChooseRole() {
   }
   return (
     <section className="mx-auto flex max-w-xl flex-col gap-5 border border-border bg-card p-8">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">One more step</p>
+      <p className="kicker text-accent">One more step</p>
       <h1 className="font-serif text-4xl leading-tight">How will you use PayPact?</h1>
       <p className="text-sm text-muted-foreground">This can't be changed later.</p>
       <div className="grid gap-3 sm:grid-cols-2">

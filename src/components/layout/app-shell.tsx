@@ -30,7 +30,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto flex min-h-screen w-full max-w-[1500px] flex-col md:flex-row">
         <aside className="flex items-center justify-between gap-4 border-b border-border bg-card/70 px-4 py-3 md:w-60 md:flex-col md:items-stretch md:border-b-0 md:border-r md:px-5 md:py-6">
           <div className="flex flex-col gap-6">
-            <Link to="/dashboard" className="flex h-10 items-center gap-3 text-sm font-semibold tracking-[0.08em]">
+            <Link to="/dashboard" className="flex h-10 items-center gap-3 text-[21px] font-bold tracking-[-0.02em]">
               <span className="grid size-9 place-items-center rounded-lg bg-accent text-accent-foreground">
                 <Handshake size={20} weight="bold" aria-hidden />
               </span>
@@ -38,17 +38,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
             {user ? (
               <nav className="flex flex-wrap gap-2 md:flex-col" aria-label="Workspace navigation">
-                <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 text-sm transition-colors" activeProps={{ className: "border border-accent/30 bg-accent/10 text-accent" }} inactiveProps={{ className: "text-muted-foreground hover:bg-muted hover:text-foreground" }}>
+                <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-sm border px-3 text-sm transition-colors" activeProps={{ className: "border-accent/30 bg-accent/10 text-accent" }} inactiveProps={{ className: "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground" }}>
                   <Folder aria-hidden />
                   Projects
                 </Link>
                 {user.role === "CLIENT" ? (
-                  <Link to="/projects/new" className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 text-sm transition-colors" activeProps={{ className: "border border-accent/30 bg-accent/10 text-accent" }} inactiveProps={{ className: "text-muted-foreground hover:bg-muted hover:text-foreground" }}>
+                  <Link to="/projects/new" className="inline-flex min-h-11 items-center gap-2 rounded-sm border px-3 text-sm transition-colors" activeProps={{ className: "border-accent/30 bg-accent/10 text-accent" }} inactiveProps={{ className: "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground" }}>
                     <Plus aria-hidden />
                     New project
                   </Link>
                 ) : (
-                  <Link to="/bank" className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 text-sm transition-colors" activeProps={{ className: "border border-accent/30 bg-accent/10 text-accent" }} inactiveProps={{ className: "text-muted-foreground hover:bg-muted hover:text-foreground" }}>
+                  <Link to="/bank" className="inline-flex min-h-11 items-center gap-2 rounded-sm border px-3 text-sm transition-colors" activeProps={{ className: "border-accent/30 bg-accent/10 text-accent" }} inactiveProps={{ className: "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground" }}>
                     <Bank aria-hidden />
                     Bank
                   </Link>
@@ -61,7 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <>
                 <div className="hidden min-w-0 md:block">
                   <p className="truncate text-sm text-foreground">{user.name}</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{user.role === "CLIENT" ? "Client" : "Freelancer"}</p>
+                  <p className="mt-1 font-sans font-medium text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{user.role === "CLIENT" ? "Client" : "Freelancer"}</p>
                 </div>
                 <Button variant="ghost" onClick={() => void logout()} aria-label="Log out">
                   <SignOut aria-hidden />

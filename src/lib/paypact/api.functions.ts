@@ -89,10 +89,6 @@ export const revisionMilestoneFn = auth
   .inputValidator((d) => z.object({ id: z.string().uuid() }).merge(revisionSchema).parse(d))
   .handler(async ({ data, context }) => run(async () => (await svc()).requestRevision(data.id, context.userId, data.note)));
 
-export const rejectMilestoneFn = auth
-  .inputValidator(idInput)
-  .handler(async ({ data, context }) => run(async () => (await svc()).rejectMilestone(data.id, context.userId)));
-
 type UploadInput = { id: string; link?: string; note?: string; file?: File };
 
 function withFile(d: unknown): UploadInput {
@@ -128,29 +124,9 @@ export const submitMilestoneFn = auth
     }),
   );
 
-export const disputeEvidenceFn = auth
-  .inputValidator(withFile)
-  .handler(async ({ data, context }) =>
-    run(async () => {
-      const s = await svc();
-      await s.addDisputeEvidence(data.id, context.userId, {
-        ...(data.link ? { link: data.link } : {}),
-        ...(data.note ? { note: data.note } : {}),
-        ...(data.file ? { file: data.file } : {}),
-      });
-      return s.getProjectLog(data.id, context.userId);
-    }),
-  );
-
 export const deliverableUrlFn = auth
   .inputValidator(idInput)
   .handler(async ({ data, context }) => run(async () => ({ url: await (await svc()).deliverableUrl(data.id, context.userId) })));
-
-export const evidenceUrlFn = auth
-  .inputValidator((d) => z.object({ projectId: z.string().uuid(), eventId: z.string().uuid() }).parse(d))
-  .handler(async ({ data, context }) =>
-    run(async () => ({ url: await (await svc()).evidenceUrl(data.projectId, data.eventId, context.userId) })),
-  );
 
 export const proposeTerminationFn = auth
   .inputValidator((d) => z.object({ id: z.string().uuid() }).merge(terminateProposeSchema).parse(d))

@@ -19,7 +19,7 @@ const steps = [
   {
     n: "03",
     title: "Release one slice",
-    text: "Approve the delivery, ask for a revision, or open a dispute. Silence for the review window releases that milestone.",
+    text: "Approve the delivery or ask for a revision. Silence for the review window releases that milestone.",
   },
 ];
 
@@ -65,7 +65,7 @@ function DemoDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
     <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/30 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="PayPact workflow" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="w-full max-w-xl rounded-sm border border-border bg-card p-6 shadow-lg sm:p-8">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">Workflow · {step + 1}/4</p>
+          <p className="kicker text-accent">Workflow · {step + 1}/4</p>
           <button type="button" className="grid size-11 place-items-center text-muted-foreground hover:text-foreground" onClick={onClose} aria-label="Close workflow">×</button>
         </div>
         <div className="mt-8">
@@ -140,7 +140,7 @@ export function LandingPage() {
         <section id="process" className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
           <div className="flex items-end justify-between gap-6 border-b border-border pb-8">
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-accent">The process</p>
+              <p className="kicker text-accent">The process</p>
               <h2 className="mt-4 max-w-xl text-4xl leading-tight tracking-tight sm:text-5xl">Three moves. No chase.</h2>
             </div>
             <p className="hidden max-w-xs text-sm leading-relaxed text-muted-foreground sm:block">
@@ -164,12 +164,11 @@ export function LandingPage() {
         <section id="sides" className="border-y border-border bg-card/30">
           <div className="mx-auto grid max-w-7xl md:grid-cols-2">
             <article className="border-b border-border px-5 py-16 md:border-b-0 md:border-r lg:px-8">
-              <p className="text-xs uppercase tracking-[0.22em] text-accent">For clients</p>
+              <p className="kicker text-accent">For clients</p>
               <h2 className="mt-5 max-w-sm text-4xl leading-tight tracking-tight">Approve what you can see.</h2>
               <ul className="mt-8 flex max-w-md flex-col gap-4 text-muted-foreground">
                 <li>Milestone totals are checked against the project amount.</li>
                 <li>A revision note is attached to the delivery, not lost in chat.</li>
-                <li>A reject opens a dispute. It does not silently refund.</li>
               </ul>
               <a href={`${appUrl}/signup`} className="mt-10 inline-flex h-11 items-center gap-2 border-b border-accent text-sm text-accent">
                 Start as a client
@@ -177,7 +176,7 @@ export function LandingPage() {
               </a>
             </article>
             <article className="px-5 py-16 lg:px-12">
-              <p className="text-xs uppercase tracking-[0.22em] text-accent">For freelancers</p>
+              <p className="kicker text-accent">For freelancers</p>
               <h2 className="mt-5 max-w-sm text-4xl leading-tight tracking-tight">See the money before the file.</h2>
               <ul className="mt-8 flex max-w-md flex-col gap-4 text-muted-foreground">
                 <li>Submit a file or a link against a funded milestone.</li>
@@ -207,7 +206,7 @@ export function LandingPage() {
 
         <section id="access" className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
           <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-accent">Early access</p>
+            <p className="kicker text-accent">Early access</p>
             <h2 className="mt-5 max-w-md text-5xl leading-[0.95] tracking-tight">Get the first note.</h2>
             <p className="mt-6 max-w-md text-muted-foreground">
               Early access is a short list. Tell us which side of the project you are on.
@@ -261,7 +260,7 @@ export function LandingPage() {
 
         <section id="faq" className="border-t border-border">
           <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-            <p className="text-xs uppercase tracking-[0.22em] text-accent">Questions</p>
+            <p className="kicker text-accent">Questions</p>
             <h2 className="mt-4 text-4xl tracking-tight">Clear before you start.</h2>
             <div className="mt-8 divide-y divide-border">
               {faqs.map((item) => (

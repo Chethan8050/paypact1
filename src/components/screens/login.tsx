@@ -47,7 +47,7 @@ export function LoginPage() {
   }
 
   return (
-    <AuthFrame kicker="Workspace" title={<><span className="pp-auth-title-sans">Log</span> <em>in</em></>}>
+    <AuthFrame kicker="Workspace" title={<>Log <em>in</em></>}>
       <div className="flex flex-col gap-4">
         <GoogleSignInButton onError={setError} />
         <div className="flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>

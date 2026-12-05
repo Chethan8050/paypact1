@@ -43,7 +43,7 @@ export function BankPage() {
   return (
     <div className="mx-auto w-full max-w-3xl">
     <header className="mb-7 border-b border-border pb-6">
-      <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Payout settings</p>
+      <p className="kicker text-accent">Payout settings</p>
       <h1 className="mt-3 font-serif text-5xl leading-none tracking-tight">Your payout account.</h1>
       <p className="mt-3 max-w-xl text-sm text-muted-foreground">Securely set where approved milestone funds should be sent.</p>
     </header>

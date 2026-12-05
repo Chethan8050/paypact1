@@ -34,7 +34,7 @@ export function SignupPage() {
   }
 
   return (
-    <AuthFrame kicker="New account" title={<><span className="pp-auth-title-sans">Create your side of</span><br /><em>the pact</em></>}>
+    <AuthFrame kicker="New account" title={<>Create your side of<br /><em>the pact</em></>}>
       {sent ? (
         <div className="flex flex-col gap-3" role="status">
           <p className="text-lg">Check your inbox.</p>

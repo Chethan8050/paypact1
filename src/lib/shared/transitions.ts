@@ -20,7 +20,6 @@ export type MilestoneAction =
   | "SUBMIT"
   | "APPROVE"
   | "REQUEST_REVISION"
-  | "REJECT"
   | "AUTO_APPROVE"
   | "RELEASE"
   | "RESUBMIT";
@@ -31,7 +30,6 @@ const ALLOWED: Record<MilestoneStatus, Partial<Record<MilestoneAction, Milestone
   SUBMITTED: {
     APPROVE: "APPROVED",
     REQUEST_REVISION: "REVISION_REQUESTED",
-    REJECT: "DISPUTED",
     AUTO_APPROVE: "AUTO_APPROVED",
   },
   REVISION_REQUESTED: { RESUBMIT: "SUBMITTED", SUBMIT: "SUBMITTED" },

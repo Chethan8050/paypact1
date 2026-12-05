@@ -107,7 +107,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
 
   async function milestoneAction(
     milestoneId: string,
-    action: "approve" | "revision" | "reject",
+    action: "approve" | "revision",
     body?: unknown,
   ) {
     await runAction(
@@ -117,11 +117,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
           method: "POST",
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         }),
-      action === "approve"
-        ? "Milestone approved and released"
-        : action === "revision"
-          ? "Revision requested"
-          : "Dispute opened",
+      action === "approve" ? "Milestone approved and released" : "Revision requested",
     );
   }
 
@@ -182,27 +178,10 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
     );
   }
 
-  async function addEvidence(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!projectId) return;
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const submitted = await runAction(
-      "dispute-evidence",
-      () =>
-        api(`/api/projects/${projectId}/dispute/evidence`, {
-          method: "POST",
-          body: data,
-        }),
-      "Evidence added to the project log",
-    );
-    if (submitted) form.reset();
-  }
-
   if (projectQuery.isLoading) {
     return (
       <main className="mx-auto max-w-4xl py-10" aria-live="polite">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Project workspace</p>
+        <p className="kicker text-accent">Project workspace</p>
         <div className="mt-5 h-12 w-2/3 animate-pulse bg-muted" />
         <div className="mt-8 h-40 animate-pulse border border-border bg-card" />
       </main>
@@ -211,7 +190,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
   if (projectQuery.isError || !projectQuery.data?.project) {
     return (
       <section className="mx-auto max-w-xl border border-border bg-card p-8 py-12" role="alert">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-danger">Unavailable</p>
+        <p className="kicker text-danger">Unavailable</p>
         <h1 className="mt-3 font-serif text-4xl">Project unavailable</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           This project may not exist or may not be available to your account.
@@ -237,7 +216,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
   if (!isParty) {
     return (
       <section className="mx-auto max-w-xl border border-border bg-card p-8 py-12" role="alert">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-danger">Unavailable</p>
+        <p className="kicker text-danger">Unavailable</p>
         <h1 className="mt-3 font-serif text-4xl">Project unavailable</h1>
         <p className="mt-2 text-sm text-muted-foreground">This project is not available to your account.</p>
         <Link className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-accent" to="/dashboard">
@@ -260,7 +239,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
       <header className="relative flex flex-wrap items-start justify-between gap-4 overflow-hidden border border-border bg-card px-5 py-6 sm:px-7">
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+            <p className="kicker text-accent">
               {isClient ? "Client view" : "Freelancer view"}
             </p>
             <StatusBadge status={project.status} />
@@ -273,7 +252,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
           </p>
         </div>
         <div className="min-w-40 border-l border-accent/40 pl-4 py-2 text-right">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Project total</p>
+          <p className="font-sans font-medium text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Project total</p>
           <p className="mt-1 font-serif text-3xl italic text-accent">{formatInrFromPaise(project.totalAmountPaise)}</p>
         </div>
       </header>
@@ -351,7 +330,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
       <section className="flex flex-col gap-3" aria-labelledby="milestones-heading">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Work plan</p>
+            <p className="kicker text-accent">Work plan</p>
             <h2 id="milestones-heading" className="mt-1 font-serif text-3xl">Milestones</h2>
           </div>
           <p className="text-sm text-muted-foreground">
@@ -363,7 +342,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
             <CardContent className="flex flex-col gap-4 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center border border-border font-mono text-xs text-accent">
+                  <span className="grid size-9 shrink-0 place-items-center border border-border font-sans font-medium text-xs text-accent">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
@@ -486,14 +465,6 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
                       Request revision
                     </Button>
                   </form>
-                  <Button
-                    variant="danger"
-                    onClick={() => void milestoneAction(milestone.id, "reject")}
-                    disabled={Boolean(pendingAction)}
-                    aria-label={`Reject ${milestone.title} and open a dispute`}
-                  >
-                    Reject & open dispute
-                  </Button>
                 </div>
               ) : null}
             </CardContent>
@@ -553,34 +524,6 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
                 </Button>
               </form>
             )}
-          </CardContent>
-        </Card>
-      ) : null}
-
-      {project.status === "DISPUTED" ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-serif text-2xl">Dispute evidence</CardTitle>
-            <CardDescription>Add a note, link, or file to the shared project log. This does not process a refund.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form className="grid gap-3 sm:grid-cols-2" onSubmit={(event) => void addEvidence(event)}>
-              <div className="flex flex-col gap-2 sm:col-span-2">
-                <Label htmlFor="evidence-note">Note</Label>
-                <Textarea id="evidence-note" name="note" maxLength={2000} rows={3} />
-              </div>
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="evidence-link">Link <span className="text-muted-foreground">(optional)</span></Label>
-                <Input id="evidence-link" name="link" type="url" inputMode="url" placeholder="https://" />
-              </div>
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="evidence-file">File <span className="text-muted-foreground">(optional)</span></Label>
-                <Input id="evidence-file" name="file" type="file" accept=".pdf,.zip,.png,.jpg,.jpeg,.docx,.txt" />
-              </div>
-              <Button type="submit" className="sm:col-span-2" disabled={Boolean(pendingAction)}>
-                Add evidence
-              </Button>
-            </form>
           </CardContent>
         </Card>
       ) : null}

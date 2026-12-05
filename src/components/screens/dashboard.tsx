@@ -4,7 +4,6 @@ import { formatInrFromPaise } from "@/lib/shared/money";
 import { Plus } from "@phosphor-icons/react";
 import { api, type Project } from "@/lib/api";
 import { useAuth } from "@/hooks/use-auth";
-import { Button } from "@/components/pp/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/pp/card";
 import { StatusBadge } from "@/components/pp/badge";
 import { Skeleton } from "@/components/pp/skeleton";
@@ -35,8 +34,8 @@ export function DashboardPage() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-[0.22em] text-accent">Workspace</p>
-          <h1 className="mt-3 text-4xl tracking-[-0.03em]">Projects</h1>
+          <p className="kicker text-accent">Workspace</p>
+          <h1 className="mt-3 text-5xl tracking-[-0.03em]">Your <em>projects</em></h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             {me?.user.role === "CLIENT"
               ? "Fund work before it starts. Release each milestone when you approve it."
@@ -44,26 +43,24 @@ export function DashboardPage() {
           </p>
         </div>
         {me?.user.role === "CLIENT" ? (
-          <Button>
-            <Link className="inline-flex items-center gap-2" to="/projects/new">
+          <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-accent bg-accent px-5 text-sm font-semibold text-accent-foreground transition hover:brightness-110" to="/projects/new">
               <Plus aria-hidden />
               New project
             </Link>
-          </Button>
         ) : null}
       </div>
 
       <div className="grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-3">
         <Card>
-          <CardHeader><CardTitle className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Projects</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="kicker text-muted-foreground">Projects</CardTitle></CardHeader>
           <CardContent className="font-serif text-4xl italic">{query.isLoading ? "—" : projects.length}</CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Needs you</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="kicker text-muted-foreground">Needs you</CardTitle></CardHeader>
           <CardContent className="font-serif text-4xl italic text-accent">{query.isLoading ? "—" : waiting}</CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Released</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="kicker text-muted-foreground">Released</CardTitle></CardHeader>
           <CardContent className="font-serif text-4xl italic">{query.isLoading ? "—" : formatInrFromPaise(released)}</CardContent>
         </Card>
       </div>
@@ -85,9 +82,7 @@ export function DashboardPage() {
                 : "When a client adds you by email, the project shows up here."}
             </p>
             {me?.user.role === "CLIENT" ? (
-              <Button>
-                <Link to="/projects/new">Create a project</Link>
-              </Button>
+              <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-accent bg-accent px-5 text-sm font-semibold text-accent-foreground transition hover:brightness-110" to="/projects/new">Create a project</Link>
             ) : null}
           </CardContent>
         </Card>
@@ -98,7 +93,7 @@ export function DashboardPage() {
               <Link
                 to="/projects/$projectId"
                 params={{ projectId: project.id }}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-4 hover:bg-muted"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border bg-card p-5 transition-colors hover:border-accent/40 hover:bg-muted"
               >
                 <div className="min-w-0">
                   <p className="truncate">{project.title}</p>

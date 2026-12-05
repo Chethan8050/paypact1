@@ -110,7 +110,7 @@ export function ProjectCreationPage() {
         Back to projects
       </Link>
       <header className="flex flex-col gap-2 border-b border-border pb-6">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">01 / New project</p>
+        <p className="kicker text-accent">01 / New project</p>
         <h1 className="font-serif text-5xl leading-[0.98] tracking-tight">Set the work up clearly.</h1>
         <p className="max-w-2xl text-sm text-muted-foreground">
           Add the freelancer and split the work into milestones. The client funds
@@ -192,7 +192,7 @@ export function ProjectCreationPage() {
           <CardContent className="flex flex-col gap-4">
             {milestones.map((milestone, index) => (
               <fieldset key={milestone.key} className="grid gap-3 rounded-sm border border-border bg-background/60 p-4 sm:grid-cols-2">
-                <legend className="px-1 font-mono text-xs uppercase tracking-[0.12em] text-accent">Milestone {String(index + 1).padStart(2, "0")}</legend>
+                <legend className="px-1 kicker text-accent">Milestone {String(index + 1).padStart(2, "0")}</legend>
                 <div className="flex flex-col gap-2">
                   <Label htmlFor={`milestone-title-${milestone.key}`}>Name</Label>
                   <Input

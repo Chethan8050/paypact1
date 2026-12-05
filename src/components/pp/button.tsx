@@ -10,7 +10,7 @@ export function Button({ className, variant = "primary", type = "button", ...pro
     <button
       type={type}
       className={cn(
-        "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sm px-4 text-sm transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sm px-4 text-sm font-semibold transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50",
         variant === "primary" && "border border-accent bg-accent text-accent-foreground hover:brightness-110",
         variant === "secondary" && "border border-border bg-card text-foreground hover:border-accent hover:bg-muted",
         variant === "ghost" && "text-foreground hover:bg-muted",

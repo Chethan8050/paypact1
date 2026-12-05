@@ -52,12 +52,9 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
         return unwrap(await fns.proposeTerminationFn({ data: { id, ...jsonBody(init) } as never })) as T;
       if (b === "terminate" && c === "confirm")
         return unwrap(await fns.confirmTerminationFn({ data: { id, ...jsonBody(init) } as never })) as T;
-      if (b === "dispute" && c === "evidence" && init.body instanceof FormData)
-        return unwrap(await fns.disputeEvidenceFn({ data: withId(init.body, id) })) as T;
     }
     if (a === "milestones" && id) {
       if (b === "approve") return unwrap(await fns.approveMilestoneFn({ data: { id } })) as T;
-      if (b === "reject") return unwrap(await fns.rejectMilestoneFn({ data: { id } })) as T;
       if (b === "revision") return unwrap(await fns.revisionMilestoneFn({ data: { id, ...jsonBody(init) } as never })) as T;
       if (b === "submit" && init.body instanceof FormData)
         return unwrap(await fns.submitMilestoneFn({ data: withId(init.body, id) })) as T;
@@ -75,10 +72,5 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
 /** Opens an uploaded deliverable through a short-lived signed link. */
 export async function openDeliverable(milestoneId: string) {
   const { url } = unwrap(await fns.deliverableUrlFn({ data: { id: milestoneId } }));
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-export async function openEvidence(projectId: string, eventId: string) {
-  const { url } = unwrap(await fns.evidenceUrlFn({ data: { projectId, eventId } }));
   window.open(url, "_blank", "noopener,noreferrer");
 }

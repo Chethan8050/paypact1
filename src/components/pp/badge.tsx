@@ -19,7 +19,7 @@ export function StatusBadge({ status }: { status: string }) {
   return (
     <span
       className={cn(
-        "inline-flex min-h-7 items-center rounded-sm border px-2 font-mono text-[10px] uppercase tracking-[0.12em]",
+        "inline-flex min-h-7 items-center rounded-sm border px-2 font-sans font-medium text-[10px] uppercase tracking-[0.12em]",
         tone[status] ?? "text-muted-foreground border-border",
       )}
     >

@@ -39,3 +39,5 @@ use the editor.
 - Bank account numbers: AES-GCM with key = SHA-256(BANK_ENCRYPTION_KEY). Deliverables: private `deliverables` bucket, signed URLs only.
 - Imported users go in public.legacy_users; claimLegacyAccount links them on verified sign-in and re-points project/bank ids.
 - PayPact UI primitives are in src/components/pp (shadcn stays in src/components/ui).
+- Typography follows the landing hero: Inter body, Playfair Display (weight 400, tight tracking) for h1–h3 via base styles, `kicker` utility for eyebrows; no mono labels. Why: one consistent type system across site and app.
+- Disputes were removed from the product (no reject/evidence flow); DISPUTED enum values stay in the database only for old records. Why: owner request.

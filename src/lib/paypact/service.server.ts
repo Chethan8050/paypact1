@@ -362,16 +362,6 @@ export async function deliverableUrl(milestoneId: string, userId: string) {
   return data.signedUrl;
 }
 
-export async function evidenceUrl(projectId: string, eventId: string, userId: string) {
-  await loadProjectForUser(projectId, userId);
-  const ev = maybe(await db().from("project_events").select("meta").eq("id", eventId).eq("project_id", projectId).maybeSingle());
-  const key = (ev?.meta as { storageKey?: string } | null)?.storageKey;
-  if (!key) throw notFound();
-  const { data, error } = await db().storage.from("deliverables").createSignedUrl(key, 300);
-  if (error || !data) throw notFound();
-  return data.signedUrl;
-}
-
 export async function requestRevision(milestoneId: string, userId: string, note: string) {
   const { m, p } = await loadMilestone(milestoneId);
   if (p.client_id !== userId) throw notFound();
@@ -387,19 +377,6 @@ export async function requestRevision(milestoneId: string, userId: string, note:
   );
   if (!upd.length) throw conflict("Revision conflict");
   await addEvent(p.id, userId, "MILESTONE_REVISION_REQUESTED", `Revision requested for "${m.title}"`, { note });
-}
-
-export async function rejectMilestone(milestoneId: string, userId: string) {
-  const { m, p } = await loadMilestone(milestoneId);
-  if (p.client_id !== userId) throw notFound();
-  transitionOrConflict(m.status as MilestoneStatus, "REJECT");
-  const upd = must(
-    await db().from("milestones").update({ status: "DISPUTED" }).eq("id", milestoneId).eq("status", "SUBMITTED").select("id"),
-  );
-  if (!upd.length) throw conflict("Reject conflict");
-  must(await db().from("projects").update({ status: "DISPUTED" }).eq("id", p.id).eq("status", "FUNDED"));
-  await addLedger({ project_id: p.id, milestone_id: milestoneId, type: "DISPUTE_OPENED", amount_paise: BigInt(m.amount_paise) });
-  await addEvent(p.id, userId, "DISPUTE_OPENED", `Milestone "${m.title}" rejected — dispute opened`);
 }
 
 export async function approveMilestone(milestoneId: string, userId: string) {
@@ -569,21 +546,6 @@ export async function confirmTermination(projectId: string, userId: string, free
   }
   await addEvent(projectId, userId, "TERMINATION_CONFIRMED", "Mutual termination confirmed — remaining funds settled", {
     freelancerAmountPaise: freelancerAmountPaise.toString(), refundPaise: refundPaise.toString(),
-  });
-}
-
-export async function addDisputeEvidence(projectId: string, userId: string, input: { note?: string; link?: string; file?: File }) {
-  const p = await loadProjectForUser(projectId, userId);
-  if (p.status !== "DISPUTED") throw conflict("Evidence can be added only while a project is disputed");
-  let url = input.link ?? null;
-  let storageKey: string | null = null;
-  if (input.file) {
-    storageKey = await storeUpload(`${projectId}/evidence`, input.file);
-    url = null;
-  }
-  if (!url && !storageKey && !input.note) throw badRequest("Add a note, file, or link");
-  await addEvent(projectId, userId, "DISPUTE_OPENED", input.note?.trim() || "Evidence added to the dispute", {
-    kind: "evidence", url, storageKey,
   });
 }
 
